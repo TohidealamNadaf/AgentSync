@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "agentsync": {
+      "serverUrl": "http://127.0.0.1:4000/mcp",
+      "headers": {
+        "Authorization": "Bearer REPLACE_WITH_AGENT_TOKEN"
+      }
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "name": "agentsync",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Centralized multi-agent collaborative coding system for Google Antigravity instances",
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @agentsync/server dev",
+    "build": "pnpm -r --if-present build",
+    "typecheck": "pnpm --filter @agentsync/shared build && pnpm -r --if-present typecheck",
+    "lint": "eslint .",
+    "test": "pnpm -r --if-present test",
+    "redis:up": "docker compose up -d redis",
+    "redis:down": "docker compose down",
+    "redis:logs": "docker compose logs -f redis",
+    "creds:issue": "pnpm --filter @agentsync/server creds:issue",
+    "creds:revoke": "pnpm --filter @agentsync/server creds:revoke",
+    "creds:list": "pnpm --filter @agentsync/server creds:list"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.23.0",
+    "eslint": "^9.23.0",
+    "globals": "^16.0.0",
+    "typescript": "^5.8.3",
+    "typescript-eslint": "^8.29.0",
+    "vitest": "^3.1.1"
+  }
+}
